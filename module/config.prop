@@ -1,0 +1,34 @@
+# Xiaomi Charge Boost (HyperOS / xm_power) 配置文件
+# 修改保存后，最多 SAMPLE_INTERVAL 秒自动生效，不用重启
+
+# 总开关 1=开启 0=关闭
+ENABLE_BOOST=1
+# 充电日志 1=开启 0=关闭（日志在 /sdcard/XiaomiChargeLogs）
+ENABLE_CHARGE_LOG=1
+# 日志采样间隔(秒) 与 热控节点轮询间隔(秒)
+SAMPLE_INTERVAL=5
+POLL_INTERVAL=1
+
+# 持续把 /sys/class/xm_power/charger/charger_thermal/wired_ctrl_limit 写成 0
+# 这是小米 HyperOS 的充电热控档位：0=不限流，4/6/10/12=越来越强的限流
+FORCE_CTRL_LIMIT=1
+# 充电时把 wired_thermal_remove 置 1，拔线/关闭/退出时复位为 0
+SET_THERMAL_REMOVE=1
+# 把 wired_chg_curr / wired_chg_curr2 / wired_chg_curr_35deg 维持在硬件上限
+FORCE_MAX_CURR=1
+MAX_WIRED_CURR=18400000
+
+# 充电时伪装充电相关温区温度（thermal_zone emul_temp），避免 mi_thermald 继续降档
+USE_FAKE_TEMP=1
+FAKE_TEMP=28000
+# 1=拔线后继续保留伪装温度，0=拔线立即还原真实温度
+FAKE_TEMP_ON_UNPLUG=0
+
+# 电池温度保险（单位 0.1°C，读取的是 power_supply/battery/temp 真实温度）
+# 达到该值时临时恢复热控，降到 阈值-2°C 后自动恢复加速；设 0 = 关闭保险
+TEMP_GUARD_C=480
+
+# 可选：每 60 秒结束 mi_thermald（0=不杀，推荐；1=杀）
+KILL_MI_THERMALD=0
+# 最多保留多少份充电日志
+LOG_KEEP_COUNT=20
